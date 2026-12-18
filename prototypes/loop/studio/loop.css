@@ -1,0 +1,123 @@
+/* Loop task monitor */
+.mt5{margin-top:5px}
+#loopConfig{background:#f8f7ff;border:1px solid #ebe6fc;padding:16px;border-radius:13px}
+#loopConfig b{color:#6244c7}
+#loopConfig p{color:#646275;font-size:12px;margin-top:10px}
+.loopStack{gap:14px;font-variant-numeric:tabular-nums}
+.loopStack>*,.loopPanels>*{min-width:0}
+.loopTools{margin-bottom:15px;min-width:0}
+.loopTools select{max-width:285px;font-weight:600;font-size:13px;padding-block:7px}
+.loopTools small{line-height:1.5}
+.loopOverview{overflow:hidden;padding:19px 21px 0}
+.loopIdentity{gap:13px;min-width:min(240px,100%)}
+.loopIdentity .planThumb{height:47px;width:47px;border-radius:12px}
+.loopIdentity h2{font-size:18px}
+.loopKPIs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:17px 0;border-top:1px solid #efeff3;margin-top:17px}
+.loopKPIs>.row{gap:13px;padding-left:13%;border-left:1px solid #eeedf1}
+.loopKPIs>.row:first-child{padding-left:0;border:0}
+.loopKPIs strong{font-size:24px;font-weight:600;line-height:1.25;letter-spacing:-.5px}
+.loopKPIs div span:not(.sq){margin-left:6px;color:var(--soft);font-size:12px}
+.loopKPIs .sq{border-radius:11px;height:39px;width:39px}
+.loopKPIs small{display:block}
+.loopClock{margin:0 -21px;background:#fafafd;border-top:1px solid #efeff4;padding:11px 21px;font-size:12px;color:#6a6974}
+.loopClock>.row{gap:18px}
+.loopPulse{font-weight:600;color:#68583e}
+.loopPulse i{width:7px;height:7px;background:#d79742;border-radius:50%;box-shadow:0 0 0 4px #d7974217}
+.loopPulse.on{color:#146c52}
+.loopPulse.on i{background:#21b283;box-shadow:0 0 0 4px #1ea37419}
+.loopClock b{color:#2c2a35}
+.loopPanels{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(325px,1fr);gap:14px}
+.plotLegend{display:flex;gap:13px;font-size:12px;color:#626174}
+.plotLegend span{display:flex;align-items:center;gap:6px}
+.plotLegend span:before{content:'';width:16px;border-top:solid 2px var(--purple)}
+.plotLegend span:last-child:before{border-top:2px dashed #3aaf88}
+.loopTrend,.loopNext{display:flex;flex-direction:column;justify-content:space-between}
+.loopTrend p{margin-bottom:auto}
+.loopChart{display:block;width:100%;height:auto;margin:auto;max-height:180px;overflow:visible}
+.loopChart text{font:12px Arial,sans-serif;fill:#727285;stroke:none}
+.loopChart .value{font-weight:600;fill:#6344cc;font-size:13px}
+.plotEmpty{height:170px;display:flex;justify-content:center;align-items:center;gap:9px;font-size:13px;color:#71717b}
+.loopNext h2 svg{color:#7553e4;width:21px;height:21px}
+.loopNext .btn{padding:5px 12px;font-size:12px}
+.loopMetrics{display:grid;gap:7px;margin:14px 0}
+.loopMetrics .row{gap:15px}
+.loopMetrics span{color:#625f70;width:76px;flex:none;font-size:13px}
+.loopMetrics .meter{margin:0;height:6px}
+.loopMetrics .good{background:#8970eb}
+.loopMetrics .low{background:#e2a550}
+.loopMetrics b{width:22px;text-align:right;font-size:13px}
+.decision{padding:11px 12px;border-radius:10px;background:#f6f4ff;color:#49445a;font-size:13px;line-height:1.65;margin:0 0 13px;overflow-wrap:anywhere}
+.decision b{color:#6247c1;margin-right:8px}
+.loopNext>.between:last-child{flex-wrap:wrap}
+.loopHistory{padding:17px 21px 7px}
+.loopHistory>.between{padding-bottom:13px}
+.iterLine{width:100%;display:grid;grid-template-columns:1.1fr .8fr 1.6fr 2.3fr 1.06fr 20px;gap:9px;align-items:center;padding:12px 8px;font-size:13px;border-top:1px solid #f1f1f5;color:#484653}
+.iterLine small,.iterLine b{white-space:nowrap}
+.iterLine b:first-child{color:var(--ink)}
+.iterLabels{color:#80808c;font-size:12px;padding-block:9px;background:#fafafb;border-top:0;border-radius:9px}
+.iterLine svg{color:#9696a3;width:15px}
+.iterLine:hover{background:#f9f8ff}
+.iterLine .vTag{font-size:12px;color:#7656d6;border-radius:6px;background:#f4f1ff;padding:3px 6px}
+.passScore{color:#16845f}.lowScore{color:#b76b16}
+.loopHistory .log{margin-top:14px}
+.loopIntro{text-align:center;padding:66px 22px}
+.loopIntro .botMark{width:50px;height:50px;margin-bottom:16px;border-radius:16px}
+.loopIntro p{max-width:475px;font-size:15px;line-height:1.9;margin:16px auto 24px;color:var(--soft)}
+.loopIntro .row{justify-content:center}
+.welcome .idea:first-child{grid-column:1/-1}
+.welcome{padding-top:3%}
+.welcome .duo{margin-top:18px}
+@media(min-width:920px) and (max-height:1020px){.nav{padding-block:5px}aside{gap:8px}}
+@media(max-width:1140px){
+ .loopOverview,.loopHistory{padding-inline:16px}
+ .loopPanels{grid-template-columns:minmax(0,1fr) minmax(300px,.94fr)}
+ .loopClock{margin-inline:-16px;padding-inline:16px}
+ .loopKPIs>.row{padding-left:7%;gap:10px}
+ .loopTools .grow{flex-wrap:wrap}
+ .loopClock>.row{gap:11px}
+ .iterLine{grid-template-columns:1.3fr .8fr 1.5fr 1.7fr 1.16fr 16px}
+}
+@media(max-width:1040px){
+ .loopPanels{grid-template-columns:1fr}
+ .loopChart{margin-top:14px}
+ .loopIdentity{min-width:240px}
+ .loopStack{gap:12px}
+ .loopTools select{max-width:213px}
+ .loopPanels .pad{padding-block:15px}
+ .loopKPIs .sq{width:32px;height:32px}
+ .loopKPIs strong{font-size:21px}
+}
+@media(max-width:760px){
+ .loopTools{gap:7px}.loopTools .grow{flex-basis:100%}
+ .loopTools select{max-width:100%}
+ .loopKPIs{grid-template-columns:1fr 1fr;gap:15px 0;margin-top:14px;padding-block:15px}
+ .loopKPIs>.row:nth-child(odd){padding-left:0;border:0}
+ .loopKPIs>.row:nth-child(even){padding-left:15px}
+ .loopKPIs small{font-size:11px}
+ .loopClock .row{gap:8px}
+ .loopControls{gap:6px}
+ .loopOverview{padding-top:15px}
+ .loopControls .btn{padding:6px 11px}
+ .loopTrend .between h2,.loopNext h2{font-size:15px}
+ .loopChart text{font-size:17px}.loopChart .value{font-size:18px}
+ .iterLabels{display:none}
+ button.iterLine{grid-template-columns:1fr 1fr 18px;gap:5px 8px}
+ .iterLine svg{grid-area:1/3/4/4}
+ .iterLine b:nth-child(2){text-align:right}
+ .iterLine span:nth-child(3){grid-area:2/1/3/3}
+ .iterLine span:nth-child(4){grid-area:3/1/4/3;white-space:normal}
+ .iterLine small{grid-area:2/2/3/3;text-align:right}
+ .loopHistory{padding:13px 10px 0}
+ .loopHistory .between{gap:10px}
+ .loopClock .row:first-child{flex-basis:100%}
+ .loopPulse{flex-basis:100%}
+ .loopStack .hero{flex-wrap:wrap}
+ .loopIdentity h2{font-size:16px}
+ .loopPanels{gap:11px}
+ .plotLegend{gap:9px;font-size:11px}
+ .loopOverview,.loopHistory,.loopPanels{max-width:100%}
+}
+@media(max-width:380px){.iterLine small{display:none}.loopControls .btn{font-size:12px;padding-inline:8px}}
+.loopChart .value{paint-order:stroke fill;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+@media(min-width:650px) and (max-width:1040px){.hero:has(+.loopTools){flex-wrap:wrap}}
+

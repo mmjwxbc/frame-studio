@@ -1,0 +1,200 @@
+body {
+  background: #f6f7fa;
+  color: #1d1d28;
+}
+.frame-demo {
+  min-height: 100vh;
+  padding-bottom: 22px;
+}
+.frame-demo .demo-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-bottom: 1px solid var(--fg-line);
+  padding: 14px max(20px, calc((100% - 1190px) / 2));
+  color: var(--fg-sub);
+}
+.frame-demo .demo-top > span {
+  background: #20202a;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  position: relative;
+}
+.frame-demo .demo-top > span:after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid white;
+  background: var(--fg-brand);
+  border-radius: 100%;
+}
+.frame-demo .demo-top b {
+  font-size: 18px;
+  letter-spacing: -0.7px;
+  color: #151522;
+}
+.frame-demo .demo-top i {
+  font-size: 17px;
+  color: #cdccd8;
+}
+.frame-demo .demo-top small {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.frame-demo .demo-top small:before {
+  content: '';
+  height: 7px;
+  width: 7px;
+  background: var(--fg-brand);
+  border-radius: 50%;
+}
+.frame-demo main {
+  max-width: 1230px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 182px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.frame-demo .demo-side h3 {
+  padding: 0 6px;
+  margin: 10px 0 14px;
+}
+.frame-demo .demo-side nav {
+  display: grid;
+  gap: 4px;
+}
+.frame-demo .demo-side nav button,
+.frame-demo .demo-mobile {
+  padding: 11px 12px;
+  justify-content: flex-start;
+  gap: 11px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--fg-sub);
+  border-radius: 10px;
+}
+.frame-demo .demo-side nav button[aria-pressed='true'],
+.frame-demo .demo-mobile {
+  background: white;
+  color: var(--fg-brand);
+  border-color: var(--fg-line);
+  box-shadow: 0 2px 5px #29175f06;
+  font-weight: 600;
+}
+.frame-demo .demo-side nav button:hover {
+  background: white;
+}
+.frame-demo .demo-side nav button[aria-pressed='true']:after {
+  content: '';
+  margin-left: auto;
+  background: var(--fg-brand);
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+.frame-demo .demo-assets {
+  border-top: 1px solid var(--fg-line);
+  padding-top: 10px;
+  margin: 19px 6px 0;
+}
+.frame-demo .demo-assets h3 {
+  padding: 0;
+}
+.frame-demo .demo-assets .fg-library {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 9px;
+}
+.frame-demo .demo-mobile {
+  display: none;
+}
+.frame-demo pre {
+  margin: 0;
+  max-height: 48vh;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--fg-soft);
+  font: 13px/1.6 monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+}
+@media (max-width: 975px) {
+  .frame-demo main {
+    grid-template-columns: 100%;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .frame-demo .demo-side {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .frame-demo .demo-side nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .frame-demo .demo-side nav button,
+  .frame-demo .demo-mobile {
+    padding: 9px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .frame-demo .demo-mobile {
+    display: inline-flex;
+    margin-left: auto;
+  }
+  .frame-demo .demo-side h3,
+  .frame-demo .demo-assets,
+  .frame-demo .demo-side nav button[aria-pressed='true']:after {
+    display: none;
+  }
+}
+@media (max-width: 690px) {
+  .frame-demo .demo-top {
+    padding: 11px 12px;
+    gap: 9px;
+    font-size: 12px;
+  }
+  .frame-demo .demo-top b {
+    font-size: 16px;
+  }
+  .frame-demo .demo-top small {
+    font-size: 11px;
+  }
+  .frame-demo main {
+    padding: 0 10px;
+  }
+  .frame-demo .demo-side nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+  }
+  .frame-demo .demo-side nav button {
+    justify-content: center;
+    padding: 9px 2px;
+  }
+  .frame-demo .demo-mobile {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .frame-demo .demo-top small {
+    display: none;
+  }
+}

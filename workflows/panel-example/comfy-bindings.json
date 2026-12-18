@@ -1,0 +1,139 @@
+{
+  "engine": "mock-comfyui",
+  "templateVersion": 1,
+  "sharedInputs": {
+    "prompt": [
+      "6",
+      "inputs",
+      "prompt"
+    ],
+    "seed": [
+      "7",
+      "inputs",
+      "noise_seed"
+    ],
+    "steps": [
+      "10",
+      "inputs",
+      "steps"
+    ]
+  },
+  "durationSeconds": {
+    "target": [
+      "6",
+      "inputs",
+      "length"
+    ],
+    "fps": 24,
+    "framesBySeconds": {
+      "5": 124,
+      "10": 243,
+      "15": 362
+    }
+  },
+  "orientation": {
+    "targets": [
+      [
+        "6",
+        "inputs",
+        "width"
+      ],
+      [
+        "6",
+        "inputs",
+        "height"
+      ]
+    ],
+    "dimensions": {
+      "landscape": [
+        864,
+        480
+      ],
+      "portrait": [
+        480,
+        864
+      ]
+    }
+  },
+  "presets": {
+    "t2v": {
+      "graphByModel": {
+        "INT8": "graphs/t2v-INT8.json",
+        "W6A8": "graphs/t2v-W6A8.json"
+      },
+      "assetInputs": {}
+    },
+    "i2v": {
+      "graphByModel": {
+        "INT8": "graphs/i2v-INT8.json",
+        "W6A8": "graphs/i2v-W6A8.json"
+      },
+      "assetInputs": {
+        "firstFrame": {
+          "writeFileNameTo": [
+            "5",
+            "inputs",
+            "image"
+          ],
+          "connectedTo": [
+            "6",
+            "inputs",
+            "first_frame"
+          ]
+        }
+      }
+    },
+    "fl2v": {
+      "graphByModel": {
+        "INT8": "graphs/fl2v-INT8.json",
+        "W6A8": "graphs/fl2v-W6A8.json"
+      },
+      "assetInputs": {
+        "firstFrame": {
+          "writeFileNameTo": [
+            "5",
+            "inputs",
+            "image"
+          ],
+          "connectedTo": [
+            "6",
+            "inputs",
+            "first_frame"
+          ]
+        },
+        "lastFrame": {
+          "writeFileNameTo": [
+            "16",
+            "inputs",
+            "image"
+          ],
+          "connectedTo": [
+            "6",
+            "inputs",
+            "last_frame"
+          ]
+        }
+      }
+    },
+    "r2v": {
+      "graphByModel": {
+        "INT8": "graphs/r2v-INT8.json",
+        "W6A8": "graphs/r2v-W6A8.json"
+      },
+      "assetInputs": {
+        "referenceImage": {
+          "writeFileNameTo": [
+            "5",
+            "inputs",
+            "image"
+          ],
+          "connectedTo": [
+            "6",
+            "inputs",
+            "ref_images.ref_image_0"
+          ]
+        }
+      }
+    }
+  }
+}

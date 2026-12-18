@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  actor A as 用户 A
+  actor B as 用户 B
+  participant API as 任务服务
+  participant DB as 按用户隔离的数据库
+  participant GPU as 单卡执行队列
+  participant FILE as 私有成片存储
+  A->>API: 使用已授权的素材创建视频
+  API->>DB: 从登录身份写入 A 的任务和预算
+  B->>API: 使用同一素材创建视频
+  API->>DB: 独立写入 B 的任务和预算
+  DB->>GPU: 轮转取任务，携带归属与执行版本
+  GPU->>FILE: 候选写入所属账号和任务目录
+  GPU->>API: 回传任务 ID、版本及验收证据
+  API->>DB: 校验租约并更新原所属账号
+  B->>API: 查询我的任务
+  API-->>B: 仅返回 B 的任务和统计
+  B->>API: 误开 A 的任务链接
+  API->>DB: 同时按任务 ID 和 B 的身份查询
+  API-->>B: 未找到，不返回任务信息
+  A->>API: 申请下载本人成片
+  API->>DB: 核对归属及素材使用权
+  API->>FILE: 读取已通过的版本
+  API-->>A: 返回授权文件

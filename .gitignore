@@ -1,0 +1,34 @@
+# Local environments and private configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+build/
+*.log
+*.sqlite*
+*.db
+*.db-*
+.DS_Store
+.idea/
+.vscode/
+
+# Local inference and runtime files
+models/
+checkpoints/
+*.safetensors
+*.gguf
+*.ckpt
+*.pth
+*.pt
+uploads/
+runtime/
+temp/

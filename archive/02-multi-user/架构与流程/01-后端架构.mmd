@@ -1,0 +1,30 @@
+flowchart TB
+  U1["用户 A · 个人工作台"] --> API
+  U2["用户 B · 个人工作台"] --> API
+  subgraph SERVER["独立业务服务"]
+    API["FastAPI · 归属校验"] --> STORE[("PostgreSQL · 行级隔离")]
+    API --> PLANNER["Agent · 排期与补片"]
+    PLANNER --> SCHED["账号轮转与预算"]
+    SCHED <--> STORE
+    SCHED --> Q["持久队列与租约"]
+    REVIEW["通过、修复或人审"] --> STORE
+    REVIEW -->|允许重做| SCHED
+  end
+  subgraph CLOUD["AutoDL · 4090 单卡"]
+    W["Worker · 每次领一条"] --> C["ComfyUI · H3 W6A8"]
+    C --> F["FFmpeg · 成片与质检"]
+    C <--> CACHE[("200 GB 任务缓存")]
+    F --> V["视觉复核 · 错峰占用显卡"]
+  end
+  Q -->|Worker 拉取| W
+  A["团队素材库 · 授权版本"] -->|只读| W
+  V -->|结论和证据| REVIEW
+  F -->|暂存候选| O[("私有对象存储")]
+  REVIEW -->|通过并登记| O
+  API -->|校验后取回本人文件| O
+  classDef main fill:#ebe7ff,stroke:#8273da,color:#362771
+  classDef work fill:#e5f3ff,stroke:#77a2d9,color:#1a436f
+  classDef private fill:#e3f5ef,stroke:#69b596,color:#1f5648
+  class API,PLANNER,SCHED,REVIEW main
+  class W,C,F,V work
+  class STORE,O,A,CACHE private

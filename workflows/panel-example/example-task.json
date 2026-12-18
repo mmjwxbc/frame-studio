@@ -1,0 +1,16 @@
+{
+  "specVersion": 1,
+  "templateId": "h3-video",
+  "templateVersion": 1,
+  "preset": "fl2v",
+  "modelChoice": "W6A8",
+  "assets": {
+    "firstFrame": "asset_start",
+    "lastFrame": "asset_end"
+  },
+  "prompt": "从香水瓶全景缓慢推近至标签特写，背景有轻柔的风声。",
+  "durationSeconds": 15,
+  "orientation": "portrait",
+  "seed": "random",
+  "steps": 20
+}

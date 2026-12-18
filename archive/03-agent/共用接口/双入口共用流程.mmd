@@ -1,0 +1,21 @@
+flowchart TB
+  H["人工创建 · 选择素材并填写参数"] --> SPEC["统一任务参数 spec"]
+  A["Agent 对话 · 从委托中提取字段"] --> SPEC
+  SPEC --> PLAN["POST /api/plans"]
+  PLAN --> DRAFT["读取登录用户 · 校验参数 · 按请求编号去重"]
+  DRAFT -->|修改草稿| EDIT["人工编辑或 Agent 调整"]
+  EDIT -->|提交最新版本| DRAFT
+  DRAFT -->|人工提交或确认委托| START["POST /api/plans/{id}/start"]
+  START --> SCHED["后台调度 · 检查运行窗口、上限与库存"]
+  SCHED -->|满足条件| QUEUE["同一队列 · 按账号轮转"]
+  QUEUE --> EXEC["生成与质检 · 原型使用模拟器"]
+  EXEC --> CHECK{"验收结果"}
+  CHECK -->|通过| READY["入本人可用库存"]
+  CHECK -->|疑点或人工验收| REVIEW["提交本人复核"]
+  CHECK -->|可重试| RETRY["保留任务编号 · 增加尝试次数"]
+  REVIEW -->|通过| READY
+  REVIEW -->|退回| RETRY
+  RETRY -->|次数内| QUEUE
+  RETRY -->|用尽| HOLD["等待人工处理"]
+  READY -->|持续计划继续检查| SCHED
+  SCHED -->|暂停、到期或完成| STOP["停止新增 · 保留在途任务与历史"]

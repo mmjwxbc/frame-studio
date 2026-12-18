@@ -1,0 +1,136 @@
+{
+  "id": "h3-video",
+  "version": 1,
+  "status": "mock",
+  "modelChoices": [
+    "INT8",
+    "W6A8"
+  ],
+  "presets": [
+    {
+      "id": "t2v",
+      "label": "文生视频",
+      "media": null
+    },
+    {
+      "id": "i2v",
+      "label": "首帧生视频",
+      "media": {
+        "component": "ImageSlots",
+        "layout": "single",
+        "slots": [
+          {
+            "key": "firstFrame",
+            "label": "首帧",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "fl2v",
+      "label": "首尾帧生视频",
+      "media": {
+        "component": "ImageSlots",
+        "layout": "pair",
+        "slots": [
+          {
+            "key": "firstFrame",
+            "label": "首帧",
+            "required": true
+          },
+          {
+            "key": "lastFrame",
+            "label": "尾帧",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "r2v",
+      "label": "参考图生视频",
+      "media": {
+        "component": "ImageSlots",
+        "layout": "single",
+        "slots": [
+          {
+            "key": "referenceImage",
+            "label": "参考图",
+            "required": true
+          }
+        ]
+      },
+      "promptHint": "在提示词中用 <Picture 1> 引用参考图。"
+    }
+  ],
+  "sharedFields": [
+    {
+      "key": "prompt",
+      "component": "PromptEditor",
+      "label": "提示词",
+      "required": true,
+      "defaultFrom": "template"
+    },
+    {
+      "key": "durationSeconds",
+      "component": "DurationPicker",
+      "label": "目标时长（约）",
+      "options": [
+        5,
+        10,
+        15
+      ],
+      "default": 15
+    },
+    {
+      "key": "orientation",
+      "component": "CanvasPicker",
+      "label": "画幅",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "横屏 · 864 × 480"
+        },
+        {
+          "value": "portrait",
+          "label": "竖屏 · 480 × 864"
+        }
+      ],
+      "default": "landscape"
+    },
+    {
+      "key": "seed",
+      "component": "SeedControl",
+      "label": "随机种子",
+      "advanced": true,
+      "default": "random"
+    },
+    {
+      "key": "steps",
+      "component": "IntegerInput",
+      "label": "采样步数",
+      "advanced": true,
+      "default": 20
+    }
+  ],
+  "output": {
+    "kind": "video",
+    "audio": "generated",
+    "audioInput": false,
+    "label": "生成带声音的视频"
+  },
+  "submit": {
+    "specVersion": 1,
+    "fields": [
+      "preset",
+      "modelChoice",
+      "prompt",
+      "durationSeconds",
+      "orientation",
+      "seed",
+      "steps"
+    ],
+    "includeOnlyActiveAssetKeys": true
+  }
+}

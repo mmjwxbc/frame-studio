@@ -1,0 +1,29 @@
+flowchart TB
+  H["人工设置 Loop"] --> API["统一计划服务 · POST /api/plans"]
+  C["Agent 提取目标和边界"] --> API
+  API --> START["提交或确认 · POST /api/plans/{id}/start"]
+  START --> W["后台定时检查 · 出片或复核后立即重查"]
+  W --> Q{"计划与当前条目"}
+  Q -->|暂停或结束| X["停止派发 · 保留已有版本"]
+  Q -->|达到目标| ENDPOINT["计划完成"]
+  Q -->|已有在途或额度不足| WAIT["等待条件变化或下次检查"]
+  WAIT --> W
+  Q -->|允许新增或重做| S["同一队列 · 账号轮转 · 单卡串行"]
+  S --> G["生成候选版 · 记录本次提示词"]
+  G --> J{"三项最低分和验收策略"}
+  J -->|自动验收且达标| OK["入库 · 下一条继承已通过的镜头约束"]
+  OK --> W
+  J -->|低分且有余次| ADJUST["调整最低分项 · 可选异步模型建议"]
+  ADJUST -->|沿用条目编号| W
+  J -->|次数耗尽或指定人工| HUMAN["个人复核台 · 释放显卡"]
+  HUMAN -->|允许并行且目标有余量| W
+  HUMAN -->|确认通过| OK
+  HUMAN -->|退回且有余次| EDIT["保存人工意见 · 只修正当前条目"]
+  EDIT --> W
+  HUMAN -->|舍弃| W
+  classDef main fill:#f1edff,stroke:#aa99eb,color:#452689
+  classDef success fill:#e8f9ef,stroke:#57b590,color:#155741
+  classDef attention fill:#fff5e1,stroke:#dfaf51,color:#804618
+  class API,W,S,ADJUST main
+  class OK,ENDPOINT success
+  class J,HUMAN attention

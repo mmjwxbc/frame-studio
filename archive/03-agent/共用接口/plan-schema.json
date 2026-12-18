@@ -1,0 +1,190 @@
+{
+  "$defs": {
+    "Message": {
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "user",
+            "assistant"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 1400,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "role",
+        "text"
+      ],
+      "title": "Message",
+      "type": "object"
+    },
+    "Spec": {
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "maxLength": 48,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "scene": {
+          "enum": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "title": "Scene",
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "always",
+            "day",
+            "night",
+            "stock",
+            "once",
+            "daily",
+            "timed"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "limit": {
+          "maximum": 500,
+          "minimum": 0,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "aspect": {
+          "enum": [
+            "9:16",
+            "16:9",
+            "1:1"
+          ],
+          "title": "Aspect",
+          "type": "string"
+        },
+        "max_tries": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Max Tries",
+          "type": "integer"
+        },
+        "gate": {
+          "enum": [
+            "auto",
+            "manual"
+          ],
+          "title": "Gate",
+          "type": "string"
+        },
+        "start": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+          "title": "End",
+          "type": "string"
+        },
+        "at": {
+          "default": "",
+          "maxLength": 24,
+          "title": "At",
+          "type": "string"
+        },
+        "low": {
+          "maximum": 98,
+          "minimum": 1,
+          "title": "Low",
+          "type": "integer"
+        },
+        "high": {
+          "maximum": 99,
+          "minimum": 2,
+          "title": "High",
+          "type": "integer"
+        },
+        "prompt": {
+          "maxLength": 800,
+          "minLength": 1,
+          "title": "Prompt",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "scene",
+        "mode",
+        "limit",
+        "aspect",
+        "max_tries",
+        "gate",
+        "start",
+        "end",
+        "low",
+        "high",
+        "prompt"
+      ],
+      "title": "Spec",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "entry": {
+      "default": "agent",
+      "enum": [
+        "human",
+        "agent"
+      ],
+      "title": "Entry",
+      "type": "string"
+    },
+    "request_id": {
+      "default": "",
+      "maxLength": 80,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "spec": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Spec"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "messages": {
+      "items": {
+        "$ref": "#/$defs/Message"
+      },
+      "maxItems": 4,
+      "title": "Messages",
+      "type": "array"
+    },
+    "rev": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Rev",
+      "type": "integer"
+    }
+  },
+  "title": "Edit",
+  "type": "object"
+}
